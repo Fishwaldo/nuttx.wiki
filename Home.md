@@ -35,7 +35,7 @@ These touch no EIC7700X code and can be reviewed by anyone.
 | 1 | `upstream-libc-string-align` | 1 | [#19857](https://github.com/apache/nuttx/pull/19857) | in review | — |
 | 2 | `upstream-riscv-strlcpy-align` | 2 | [#19856](https://github.com/apache/nuttx/pull/19856) | **approved** | — |
 | — | `upstream-debug-levels` | 2 | [#19864](https://github.com/apache/nuttx/pull/19864) | **merged** 2026-08-16 | — |
-| 7 | `upstream-pinctrl-procfs` | 1 | — | ready to open | — |
+| 7 | `upstream-pinctrl-procfs` | 1 | [#19871](https://github.com/apache/nuttx/pull/19871) | in review | — |
 | 9 | `upstream-reset-procfs` | 1 | — | ready to open | — |
 | 11 | `upstream-gpio-procfs` | 1 | — | ready to open | — |
 | 12 | `upstream-regulator-procfs` | 1 | — | ready to open | — |
