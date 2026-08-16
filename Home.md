@@ -34,7 +34,6 @@ These touch no EIC7700X code and can be reviewed by anyone.
 |---|--------|-----:|----|--------|------------|
 | 1 | `upstream-libc-string-align` | 1 | [#19857](https://github.com/apache/nuttx/pull/19857) | in review | — |
 | 2 | `upstream-riscv-strlcpy-align` | 2 | [#19856](https://github.com/apache/nuttx/pull/19856) | **approved** | — |
-| — | `upstream-debug-levels` | 2 | [#19864](https://github.com/apache/nuttx/pull/19864) | **merged** 2026-08-16 | — |
 | 7 | `upstream-pinctrl-procfs` | 1 | [#19871](https://github.com/apache/nuttx/pull/19871) | in review | — |
 | 9 | `upstream-reset-procfs` | 1 | — | ready to open | — |
 | 11 | `upstream-gpio-procfs` | 1 | — | ready to open | — |
@@ -87,6 +86,37 @@ depends on 1.
 | 41 | `eic7700x-feature-devfreq` | 1 | — | blocked | 3, 29, 40 |
 | 44 | `eic7700x-feature-hpd` | 3 | — | blocked | 34 |
 | 45 | `eic7700x-feature-cec` | 2 | — | blocked | 3, 4, 42, 43, 44 |
+
+## Merged
+
+| Merged | PR | Branch | Change |
+|--------|----|--------|--------|
+| 2026-08-16 | [#19864](https://github.com/apache/nuttx/pull/19864) | `upstream-debug-levels` | `drivers/pinctrl`, `drivers/clk`: debug output levels |
+| 2026-08-09 | [#19744](https://github.com/apache/nuttx/pull/19744) | `upstream-usbhost-hidkbd` | do not unregister a HID keyboard twice |
+| 2026-08-09 | [#19733](https://github.com/apache/nuttx/pull/19733) | `upstream-sched-mutex-holder` | keep a negative task id out of the holder |
+| 2026-08-08 | [#19751](https://github.com/apache/nuttx/pull/19751) | `upstream-usbhost-announce` | report each device as it is enumerated |
+| 2026-08-08 | [#19750](https://github.com/apache/nuttx/pull/19750) | `upstream-usbhost-msc-partitions` | register the partitions on a mass storage device |
+| 2026-08-08 | [#19743](https://github.com/apache/nuttx/pull/19743) | `upstream-usbhost-xhci-trace` | define the xHCI endpoint-allocation trace |
+| 2026-08-08 | [#19742](https://github.com/apache/nuttx/pull/19742) | `upstream-usbhost-registry` | refuse to register the same class driver twice |
+| 2026-08-08 | [#19734](https://github.com/apache/nuttx/pull/19734) | `upstream-sigtimedwait` | unblock `sigtimedwait` through kernel memory |
+| 2026-08-08 | [#19732](https://github.com/apache/nuttx/pull/19732) | `upstream-ramlog` | survive writes made before the OS is up |
+| 2026-08-08 | [#19731](https://github.com/apache/nuttx/pull/19731) | `upstream-fat-lfn-blank-alias` | restore the no-short-name marker |
+| 2026-08-08 | [#19730](https://github.com/apache/nuttx/pull/19730) | `upstream-netdb-dns-answer-bounds` | size an answer by its header |
+
+### nuttx-apps
+
+| Merged | PR | Branch | Change |
+|--------|----|--------|--------|
+| 2026-08-08 | [apps#3709](https://github.com/apache/nuttx-apps/pull/3709) | `upstream-lvglterm-shell` | lvglterm shell fixes |
+| 2026-08-08 | [apps#3708](https://github.com/apache/nuttx-apps/pull/3708) | `upstream-fbcon-builtin` | fbcon as a builtin |
+| 2026-08-08 | [apps#3707](https://github.com/apache/nuttx-apps/pull/3707) | `upstream-import-libnx` | import libnx |
+
+## Closed without merging
+
+| Closed | PR | Why |
+|--------|----|-----|
+| 2026-08-15 | [#19735](https://github.com/apache/nuttx/pull/19735) | superseded by [#19856](https://github.com/apache/nuttx/pull/19856) and [#19857](https://github.com/apache/nuttx/pull/19857) |
+| 2026-08-09 | [#19737](https://github.com/apache/nuttx/pull/19737) | RFC for a cpufreq framework; withdrawn |
 
 ## Notes
 
