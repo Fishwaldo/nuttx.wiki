@@ -45,9 +45,9 @@ These touch no EIC7700X code and can be reviewed by anyone.
 | 23 | `upstream-sensors-tmp112-uorb` | 1 | — | ready to open | — |
 | 24 | `upstream-sensors-ina226-uorb` | 1 | — | blocked | 20 |
 | 35 | `upstream-xhci-conformance` | 5 | [#19745](https://github.com/apache/nuttx/pull/19745) | changes requested | — |
-| 36 | `upstream-xhci-pci-split` | 2 | [#19860](https://github.com/apache/nuttx/pull/19860) | in review | 35 |
-| 37 | `upstream-xhci-datapath` | 21 | [#19861](https://github.com/apache/nuttx/pull/19861) | in review | 35, 36 |
-| 38 | `upstream-xhci-hubs` | 5 | [#19862](https://github.com/apache/nuttx/pull/19862) | in review | 35, 36 |
+| 36 | `upstream-xhci-pci-split` | 2 | [#19860](https://github.com/apache/nuttx/pull/19860) | changes requested — sequential after 35; cannot be made master-based while 35 is open (the split moves code 35 fixes) | 35 |
+| 37 | `upstream-xhci-datapath` | 21 | [#19861](https://github.com/apache/nuttx/pull/19861) | changes requested — sequential after 36 | 35, 36 |
+| 38 | `upstream-xhci-hubs` | 5 | [#19862](https://github.com/apache/nuttx/pull/19862) | sequential after 36 | 35, 36 |
 | 40 | `upstream-thermal-devfreq` | 3 | — | ready to open | — |
 | 42 | `upstream-edid-cea-physaddr` | 1 | — | ready to open | — |
 | 43 | `upstream-cec-framework` | 7 | — | ready to open | — |
@@ -65,7 +65,7 @@ options off. A fix is owed there.
 | # | Branch | Cmts | PR | Status | Depends on |
 |---|--------|-----:|----|--------|------------|
 | 3 | `eic7700x-feature-bringup` | 7 | [#19863](https://github.com/apache/nuttx/pull/19863) | **approved** | — |
-| 4 | `eic7700x-feature-clk` | 3 | [#19865](https://github.com/apache/nuttx/pull/19865) | draft — rebases to arch-only once 3 merges | 3 |
+| 4 | `eic7700x-feature-clk` | 3 | [#19865](https://github.com/apache/nuttx/pull/19865) | draft — arch commit only, master-based; CI composes with 3 via `Depends-On:` (verified green); the two board commits join after 3 merges | 3 |
 | 5 | `eic7700x-feature-reset` | 2 | — | blocked | 3 |
 | 6 | `eic7700x-feature-pinctrl` | 2 | — | blocked | 3 |
 | 8 | `eic7700x-feature-pinctrl-procfs` | 2 | — | blocked | 6, 7 |
@@ -128,6 +128,12 @@ The numbers are stable identifiers in the manifest's original merge order.
 A branch keeps its number for life, so a merged and retired branch leaves a
 gap rather than renumbering everything below it and invalidating every
 `Depends on` reference. Number 2 is such a gap.
+
+`Depends-On:` composes textually independent changes only: CI cherry-picks
+the dependency's commits on top of the PR branch, so it cannot express a
+series where a later PR restructures what an earlier one touched. Those
+merge in sequence, each rebasing as its predecessor lands (verified by
+experiment on 36 vs 35, 2026-08-18).
 
 Dependencies are code-level: a branch is listed as depending on another
 only when it calls into it or needs its Kconfig symbol. Branches that
