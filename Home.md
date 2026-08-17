@@ -38,7 +38,7 @@ These touch no EIC7700X code and can be reviewed by anyone.
 | 9 | `upstream-reset-procfs` | 1 | [#19876](https://github.com/apache/nuttx/pull/19876) | in review | — |
 | 11 | `upstream-gpio-procfs` | 1 | [#19878](https://github.com/apache/nuttx/pull/19878) | in review | — |
 | 12 | `upstream-regulator-procfs` | 1 | [#19879](https://github.com/apache/nuttx/pull/19879) | in review | — |
-| 14 | `upstream-mmcsd-sd-highspeed` | 1 | — | ready to open | — |
+| 14 | `upstream-mmcsd-sd-highspeed` | 1 | [#19883](https://github.com/apache/nuttx/pull/19883) | in review | — |
 | 19 | `upstream-rtc-pcf8563` | 1 | — | ready to open | — |
 | 20 | `upstream-uorb-power-types` | 1 | — | ready to open | — |
 | 21 | `upstream-regulator-mpq8785` | 1 | — | blocked | 12 |
