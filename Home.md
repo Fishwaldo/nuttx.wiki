@@ -32,11 +32,10 @@ These touch no EIC7700X code and can be reviewed by anyone.
 
 | # | Branch | Cmts | PR | Status | Depends on |
 |---|--------|-----:|----|--------|------------|
-| 1 | `upstream-libc-string-align` | 1 | [#19857](https://github.com/apache/nuttx/pull/19857) | draft — rewrite on top of [#19870](https://github.com/apache/nuttx/pull/19870) once it merges | — |
-| 2 | `upstream-riscv-strlcpy-align` | 2 | [#19856](https://github.com/apache/nuttx/pull/19856) | **approved** | — |
+| 1 | `upstream-libc-string-align` | 1 | [#19857](https://github.com/apache/nuttx/pull/19857) | in review — rewritten on top of [#19870](https://github.com/apache/nuttx/pull/19870), now covers all 9 two-pointer functions | — |
 | 7 | `upstream-pinctrl-procfs` | 1 | [#19871](https://github.com/apache/nuttx/pull/19871) | in review | — |
 | 9 | `upstream-reset-procfs` | 1 | [#19876](https://github.com/apache/nuttx/pull/19876) | in review | — |
-| 11 | `upstream-gpio-procfs` | 1 | [#19878](https://github.com/apache/nuttx/pull/19878) | in review | — |
+| 11 | `upstream-gpio-procfs` | 1 | [#19878](https://github.com/apache/nuttx/pull/19878) | in review — doc heading level fixed after `build-html` failed | — |
 | 12 | `upstream-regulator-procfs` | 1 | [#19879](https://github.com/apache/nuttx/pull/19879) | in review | — |
 | 14 | `upstream-mmcsd-sd-highspeed` | 1 | [#19883](https://github.com/apache/nuttx/pull/19883) | in review | — |
 | 19 | `upstream-rtc-pcf8563` | 1 | — | ready to open | — |
@@ -54,8 +53,12 @@ These touch no EIC7700X code and can be reviewed by anyone.
 | 43 | `upstream-cec-framework` | 7 | — | ready to open | — |
 
 `nuttx-apps`: `upstream-arch-libc-string` →
-[apps#3706](https://github.com/apache/nuttx-apps/pull/3706), in review,
-depends on 1.
+[apps#3706](https://github.com/apache/nuttx-apps/pull/3706), in review.
+Independent of 1, but it is the benchmark 1's measurements come from. Its
+per-function tests call `perf_gettime()`, which is arch-internal and not in
+`syscall.csv`, so the app does not link in a kernel build; the benchmark
+itself is fine with `CONFIG_TESTING_ARCH_LIBC_BENCH=y` and the per-function
+options off. A fix is owed there.
 
 ## EIC7700X port
 
@@ -91,6 +94,7 @@ depends on 1.
 
 | Merged | PR | Branch | Change |
 |--------|----|--------|--------|
+| 2026-08-17 | [#19856](https://github.com/apache/nuttx/pull/19856) | `upstream-riscv-strlcpy-align` | correct the RISC-V optimized string functions; align `strlcpy`'s destination, compare a register at a time on equal offsets |
 | 2026-08-16 | [#19864](https://github.com/apache/nuttx/pull/19864) | `upstream-debug-levels` | `drivers/pinctrl`, `drivers/clk`: debug output levels |
 | 2026-08-09 | [#19744](https://github.com/apache/nuttx/pull/19744) | `upstream-usbhost-hidkbd` | do not unregister a HID keyboard twice |
 | 2026-08-09 | [#19733](https://github.com/apache/nuttx/pull/19733) | `upstream-sched-mutex-holder` | keep a negative task id out of the holder |
@@ -120,11 +124,23 @@ depends on 1.
 
 ## Notes
 
+The numbers are stable identifiers in the manifest's original merge order.
+A branch keeps its number for life, so a merged and retired branch leaves a
+gap rather than renumbering everything below it and invalidating every
+`Depends on` reference. Number 2 is such a gap.
+
 Dependencies are code-level: a branch is listed as depending on another
 only when it calls into it or needs its Kconfig symbol. Branches that
 merely touch the same board files (defconfigs, `eic7700x_bringup.c`, the
 board documentation) are not listed, since every port branch touches
 those.
+
+`build-html` is the CI gate that catches documentation mistakes, and it is
+worth running before pushing any branch that edits an `.rst` file: install
+the `Documentation/Pipfile` packages plus `sphinxcontrib-plantuml`, then
+`sphinx-build -W -b html . <out>`. RST heading levels are assigned by order
+of first use within a file, so a new subsection has to reuse the underline
+character that file already uses at that depth.
 
 The whole stack builds for both boards and boots on the EIC7700 EVB;
 "blocked" means only that a prerequisite is not upstream yet.
