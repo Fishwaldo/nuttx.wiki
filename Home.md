@@ -36,7 +36,7 @@ These touch no EIC7700X code and can be reviewed by anyone.
 | 2 | `upstream-riscv-strlcpy-align` | 2 | [#19856](https://github.com/apache/nuttx/pull/19856) | **approved** | — |
 | 7 | `upstream-pinctrl-procfs` | 1 | [#19871](https://github.com/apache/nuttx/pull/19871) | in review | — |
 | 9 | `upstream-reset-procfs` | 1 | [#19876](https://github.com/apache/nuttx/pull/19876) | in review | — |
-| 11 | `upstream-gpio-procfs` | 1 | — | ready to open | — |
+| 11 | `upstream-gpio-procfs` | 1 | [#19878](https://github.com/apache/nuttx/pull/19878) | in review | — |
 | 12 | `upstream-regulator-procfs` | 1 | — | ready to open | — |
 | 14 | `upstream-mmcsd-sd-highspeed` | 1 | — | ready to open | — |
 | 19 | `upstream-rtc-pcf8563` | 1 | — | ready to open | — |
