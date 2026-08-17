@@ -38,16 +38,15 @@ These touch no EIC7700X code and can be reviewed by anyone.
 | 11 | `upstream-gpio-procfs` | 1 | [#19878](https://github.com/apache/nuttx/pull/19878) | in review — doc heading level fixed after `build-html` failed | — |
 | 12 | `upstream-regulator-procfs` | 1 | [#19879](https://github.com/apache/nuttx/pull/19879) | in review | — |
 | 14 | `upstream-mmcsd-sd-highspeed` | 1 | [#19883](https://github.com/apache/nuttx/pull/19883) | in review | — |
-| 19 | `upstream-rtc-pcf8563` | 1 | — | ready to open | — |
+| 19 | `upstream-rtc-pcf8563` | 1 | — | ready to open — reshaped to the ds3231 model: no lower half, no `/dev/rtc0`, as every external I2C clock in the tree | — |
 | 20 | `upstream-uorb-power-types` | 1 | — | ready to open | — |
 | 21 | `upstream-regulator-mpq8785` | 1 | — | blocked | 12 |
 | 22 | `upstream-regulator-mpq8785-uorb` | 1 | — | blocked | 20, 21 |
 | 23 | `upstream-sensors-tmp112-uorb` | 1 | — | ready to open | — |
 | 24 | `upstream-sensors-ina226-uorb` | 1 | — | blocked | 20 |
-| 35 | `upstream-xhci-conformance` | 5 | [#19745](https://github.com/apache/nuttx/pull/19745) | changes requested | — |
-| 36 | `upstream-xhci-pci-split` | 2 | [#19860](https://github.com/apache/nuttx/pull/19860) | changes requested — sequential after 35; cannot be made master-based while 35 is open (the split moves code 35 fixes) | 35 |
-| 37 | `upstream-xhci-datapath` | 21 | [#19861](https://github.com/apache/nuttx/pull/19861) | changes requested — sequential after 36 | 35, 36 |
-| 38 | `upstream-xhci-hubs` | 5 | [#19862](https://github.com/apache/nuttx/pull/19862) | sequential after 36 | 35, 36 |
+| 36 | `upstream-xhci-pci-split` | 2 | [#19860](https://github.com/apache/nuttx/pull/19860) | in review — rebased after 35 merged; the diff is now its own 2 commits | — |
+| 37 | `upstream-xhci-datapath` | 21 | [#19861](https://github.com/apache/nuttx/pull/19861) | in review — rebased onto 36, so its 2 commits are the same objects and `Depends-On:` resolves as already-included | 36 |
+| 38 | `upstream-xhci-hubs` | 5 | [#19862](https://github.com/apache/nuttx/pull/19862) | in review — rebased onto 37 | 36, 37 |
 | 40 | `upstream-thermal-devfreq` | 3 | — | ready to open | — |
 | 42 | `upstream-edid-cea-physaddr` | 1 | — | ready to open | — |
 | 43 | `upstream-cec-framework` | 7 | — | ready to open | — |
@@ -82,7 +81,7 @@ options off. A fix is owed there.
 | 29 | `eic7700x-feature-fan` | 1 | — | blocked | 28 |
 | 30 | `eic7700x-feature-cpuclk` | 1 | — | blocked | 3, 4 |
 | 31 | `eic7700x-feature-watchdog` | 1 | — | blocked | 3, 4 |
-| 32 | `eic7700x-feature-rtc` | 1 | — | blocked | 3, 4 |
+| 32 | `eic7700x-feature-rtc` | 1 | — | blocked — on-die clock is now `/dev/rtc0`, and carries the `up_rtc_initialize()` stub | 3, 4 |
 | 33 | `eic7700x-feature-timer` | 1 | — | blocked | 3, 4 |
 | 34 | `eic7700x-feature-hdmi` | 2 | — | **WIP** — EDID is unreadable on this board | 3, 4 |
 | 39 | `eic7700x-feature-usb` | 2 | — | blocked | 3, 4, 15, 16, 35-38 |
@@ -94,6 +93,7 @@ options off. A fix is owed there.
 
 | Merged | PR | Branch | Change |
 |--------|----|--------|--------|
+| 2026-08-17 | [#19745](https://github.com/apache/nuttx/pull/19745) | `upstream-xhci-conformance` | xHCI fixes for a conforming controller: register access widths, optional scratchpad, halt and PORTSC handling, command completion |
 | 2026-08-17 | [#19856](https://github.com/apache/nuttx/pull/19856) | `upstream-riscv-strlcpy-align` | correct the RISC-V optimized string functions; align `strlcpy`'s destination, compare a register at a time on equal offsets |
 | 2026-08-16 | [#19864](https://github.com/apache/nuttx/pull/19864) | `upstream-debug-levels` | `drivers/pinctrl`, `drivers/clk`: debug output levels |
 | 2026-08-09 | [#19744](https://github.com/apache/nuttx/pull/19744) | `upstream-usbhost-hidkbd` | do not unregister a HID keyboard twice |
