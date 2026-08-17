@@ -11,7 +11,7 @@ without the review diff dragging in other branches. See
 [Pull Request Dependencies](https://nuttx.apache.org/docs/latest/testing/nuttx-ci.html)
 in the NuttX CI documentation.
 
-**Last updated: 2026-08-17**
+**Last updated: 2026-08-18**
 
 ## Legend
 
@@ -47,7 +47,7 @@ These touch no EIC7700X code and can be reviewed by anyone.
 | 36 | `upstream-xhci-pci-split` | 2 | [#19860](https://github.com/apache/nuttx/pull/19860) | in review — rebased after 35 merged; the diff is now its own 2 commits | — |
 | 37 | `upstream-xhci-datapath` | 21 | [#19861](https://github.com/apache/nuttx/pull/19861) | draft until 36 lands, then its diff collapses to its own 21 commits | 36 |
 | 38 | `upstream-xhci-hubs` | 5 | [#19862](https://github.com/apache/nuttx/pull/19862) | draft until 37 lands | 36, 37 |
-| 40 | `upstream-thermal-devfreq` | 3 | — | ready to open | — |
+| 40 | `upstream-thermal-devfreq` | 4 | [#19893](https://github.com/apache/nuttx/pull/19893) | in review | — |
 | 42 | `upstream-edid-cea-physaddr` | 1 | — | ready to open | — |
 | 43 | `upstream-cec-framework` | 7 | — | ready to open | — |
 
