@@ -122,6 +122,17 @@ options off. A fix is owed there.
 | 2026-08-15 | [#19735](https://github.com/apache/nuttx/pull/19735) | superseded by [#19856](https://github.com/apache/nuttx/pull/19856) and [#19857](https://github.com/apache/nuttx/pull/19857) |
 | 2026-08-09 | [#19737](https://github.com/apache/nuttx/pull/19737) | RFC for a cpufreq framework; withdrawn |
 
+## TODO
+
+Work we know we want, not yet a branch.
+
+| # | Item | Why | Relates to |
+|---|------|-----|------------|
+| T1 | A lower half for external RTC chips, so an I2C clock can be a `/dev/rtcN` again | Every external RTC driver in `drivers/timers` (`ds3231`, `pcf85263`, `mcp794xx`, `rx8010`, and ours) implements only the `up_rtc_*` hooks. That gives the system clock and nothing else: no way to read or set the chip without moving `CLOCK_REALTIME` with it, and no `RTC_RD_TIME`/`RTC_SET_TIME` ioctl. Of 57 `rtc_initialize()` call sites in the tree, not one uses an external I2C chip as the lower half. The PCF8563 driver originally had one and it was removed rather than be the only driver of its kind, so the right fix is at framework level and all five drivers gain it at once. On the EVB that brings the PCF8563 back as `/dev/rtc1` beside the on-die clock at `rtc0`. | 19, 32 |
+| T2 | `CONFIG_RTC_ARCH` cannot coexist with any external RTC driver | Both `drivers/timers/arch_rtc.c` and each external chip driver define `volatile bool g_rtc_enabled`, so enabling both fails to link with `multiple definition of 'g_rtc_enabled'` (confirmed on RISC-V ELF). Nothing in Kconfig prevents the combination. Pre-existing and identical across all five drivers, and probably has to be settled as part of T1, since `arch_rtc.c` is the existing bridge between a lower half and the `up_rtc_*` hooks. | T1, 19 |
+| T3 | `clock_initialize()` calls `up_rtc_initialize()` even when the clock is external | It does so under `#if defined(CONFIG_RTC)`, immediately below its own comment saying an external clock must be brought up after the system has booted. A board whose only timekeeper is external therefore does not link without a stub. `boards/arm/stm32u5/nucleo-u5a5zj-q` carries one with a comment saying it should not be there, and ours carries one in `eic7700x_rtc.c` for the same reason. Fixing it upstream removes both. | 19, 32 |
+| T4 | apps#3706 does not link in a kernel build | The per-function tests in `arch_libc_test_main.c` call `perf_gettime()`, which is arch-internal and absent from `syscall.csv`. The benchmark itself is fine, so the table in #19857 is reproducible with `CONFIG_TESTING_ARCH_LIBC_BENCH=y` and the per-function options off. #19857's body promises this fix. | 1, apps#3706 |
+
 ## Notes
 
 The numbers are stable identifiers in the manifest's original merge order.
