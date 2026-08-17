@@ -42,7 +42,7 @@ These touch no EIC7700X code and can be reviewed by anyone.
 | 20 | `upstream-uorb-power-types` | 1 | — | ready to open | — |
 | 21 | `upstream-regulator-mpq8785` | 1 | — | blocked — char device dropped; input voltage, output current, temperature and status now report through 12's `describe` hook | 12 |
 | 22 | `upstream-regulator-mpq8785-uorb` | 1 | — | blocked — rebuilt as a pure addition on top of 21, so `describe` and the uORB topics coexist | 20, 21 |
-| 23 | `upstream-sensors-tmp112-uorb` | 1 | — | ready to open | — |
+| 23 | `upstream-sensors-tmp112-uorb` | 1 | [#19890](https://github.com/apache/nuttx/pull/19890) | in review — independence verified by compiling standalone on master | — |
 | 24 | `upstream-sensors-ina226-uorb` | 1 | — | blocked | 20 |
 | 36 | `upstream-xhci-pci-split` | 2 | [#19860](https://github.com/apache/nuttx/pull/19860) | in review — rebased after 35 merged; the diff is now its own 2 commits | — |
 | 37 | `upstream-xhci-datapath` | 21 | [#19861](https://github.com/apache/nuttx/pull/19861) | draft until 36 lands, then its diff collapses to its own 21 commits | 36 |
