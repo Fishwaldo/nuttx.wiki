@@ -36,12 +36,12 @@ These touch no EIC7700X code and can be reviewed by anyone.
 | 7 | `upstream-pinctrl-procfs` | 1 | [#19871](https://github.com/apache/nuttx/pull/19871) | in review | — |
 | 9 | `upstream-reset-procfs` | 1 | [#19876](https://github.com/apache/nuttx/pull/19876) | in review | — |
 | 11 | `upstream-gpio-procfs` | 1 | [#19878](https://github.com/apache/nuttx/pull/19878) | in review — doc heading level fixed after `build-html` failed | — |
-| 12 | `upstream-regulator-procfs` | 1 | [#19879](https://github.com/apache/nuttx/pull/19879) | in review | — |
+| 12 | `upstream-regulator-procfs` | 1 | [#19879](https://github.com/apache/nuttx/pull/19879) | in review — also adds an optional `describe` op so a driver can append its own `key:value` fields to a rail's line | — |
 | 14 | `upstream-mmcsd-sd-highspeed` | 1 | [#19883](https://github.com/apache/nuttx/pull/19883) | in review | — |
 | 19 | `upstream-rtc-pcf8563` | 1 | [#19889](https://github.com/apache/nuttx/pull/19889) | in review — reshaped to the ds3231 model; reviewer suggests converting to a lower half over `arch_rtc` instead, see T1 | — |
 | 20 | `upstream-uorb-power-types` | 1 | — | ready to open | — |
-| 21 | `upstream-regulator-mpq8785` | 1 | — | blocked | 12 |
-| 22 | `upstream-regulator-mpq8785-uorb` | 1 | — | blocked | 20, 21 |
+| 21 | `upstream-regulator-mpq8785` | 1 | — | blocked — char device dropped; input voltage, output current, temperature and status now report through 12's `describe` hook | 12 |
+| 22 | `upstream-regulator-mpq8785-uorb` | 1 | — | blocked — rebuilt as a pure addition on top of 21, so `describe` and the uORB topics coexist | 20, 21 |
 | 23 | `upstream-sensors-tmp112-uorb` | 1 | — | ready to open | — |
 | 24 | `upstream-sensors-ina226-uorb` | 1 | — | blocked | 20 |
 | 36 | `upstream-xhci-pci-split` | 2 | [#19860](https://github.com/apache/nuttx/pull/19860) | in review — rebased after 35 merged; the diff is now its own 2 commits | — |
