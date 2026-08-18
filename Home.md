@@ -37,7 +37,6 @@ These touch no EIC7700X code and can be reviewed by anyone.
 | 9 | `upstream-reset-procfs` | 1 | [#19876](https://github.com/apache/nuttx/pull/19876) | in review | — |
 | 11 | `upstream-gpio-procfs` | 1 | [#19878](https://github.com/apache/nuttx/pull/19878) | in review — doc heading level fixed after `build-html` failed | — |
 | 12 | `upstream-regulator-procfs` | 1 | [#19879](https://github.com/apache/nuttx/pull/19879) | in review — also adds an optional `describe` op so a driver can append its own `key:value` fields to a rail's line | — |
-| 14 | `upstream-mmcsd-sd-highspeed` | 1 | [#19883](https://github.com/apache/nuttx/pull/19883) | in review | — |
 | 19 | `upstream-rtc-pcf8563` | 1 | [#19889](https://github.com/apache/nuttx/pull/19889) | in review — reshaped to the ds3231 model; reviewer suggests converting to a lower half over `arch_rtc` instead, see T1 | — |
 | 20 | `upstream-uorb-power-types` | 1 | — | ready to open | — |
 | 21 | `upstream-regulator-mpq8785` | 1 | — | blocked — char device dropped; input voltage, output current, temperature and status now report through 12's `describe` hook | 12 |
@@ -93,6 +92,7 @@ options off. A fix is owed there.
 
 | Merged | PR | Branch | Change |
 |--------|----|--------|--------|
+| 2026-08-18 | [#19883](https://github.com/apache/nuttx/pull/19883) | `upstream-mmcsd-sd-highspeed` | switch SD cards into high speed; CMD6 negotiation, the three parties that must agree on timing, and a documentation page for the MMC/SD drivers |
 | 2026-08-17 | [#19745](https://github.com/apache/nuttx/pull/19745) | `upstream-xhci-conformance` | xHCI fixes for a conforming controller: register access widths, optional scratchpad, halt and PORTSC handling, command completion |
 | 2026-08-17 | [#19856](https://github.com/apache/nuttx/pull/19856) | `upstream-riscv-strlcpy-align` | correct the RISC-V optimized string functions; align `strlcpy`'s destination, compare a register at a time on equal offsets |
 | 2026-08-16 | [#19864](https://github.com/apache/nuttx/pull/19864) | `upstream-debug-levels` | `drivers/pinctrl`, `drivers/clk`: debug output levels |
