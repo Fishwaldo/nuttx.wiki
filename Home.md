@@ -11,7 +11,7 @@ without the review diff dragging in other branches. See
 [Pull Request Dependencies](https://nuttx.apache.org/docs/latest/testing/nuttx-ci.html)
 in the NuttX CI documentation.
 
-**Last updated: 2026-08-18**
+**Last updated: 2026-08-19**
 
 ## Legend
 
@@ -35,12 +35,11 @@ These touch no EIC7700X code and can be reviewed by anyone.
 | 1 | `upstream-libc-string-align` | 1 | [#19857](https://github.com/apache/nuttx/pull/19857) | in review — rewritten on top of [#19870](https://github.com/apache/nuttx/pull/19870), now covers all 9 two-pointer functions | — |
 | 7 | `upstream-pinctrl-procfs` | 1 | [#19871](https://github.com/apache/nuttx/pull/19871) | in review | — |
 | 9 | `upstream-reset-procfs` | 1 | [#19876](https://github.com/apache/nuttx/pull/19876) | in review | — |
-| 11 | `upstream-gpio-procfs` | 1 | [#19878](https://github.com/apache/nuttx/pull/19878) | in review — doc heading level fixed after `build-html` failed | — |
 | 20 | `upstream-uorb-power-types` | 1 | — | ready to open | — |
 | 21 | `upstream-regulator-mpq8785` | 1 | — | blocked — char device dropped; input voltage, output current, temperature and status now report through 12's `describe` hook | 12 |
 | 22 | `upstream-regulator-mpq8785-uorb` | 1 | — | blocked — rebuilt as a pure addition on top of 21, so `describe` and the uORB topics coexist | 20, 21 |
 | 24 | `upstream-sensors-ina226-uorb` | 1 | — | blocked | 20 |
-| 37 | `upstream-xhci-datapath` | 21 | [#19861](https://github.com/apache/nuttx/pull/19861) | rebased onto master after 36 merged; diff is now its own 21 commits, ready to un-draft | — |
+| 37 | `upstream-xhci-datapath` | 21 | [#19861](https://github.com/apache/nuttx/pull/19861) | in review — rebased onto master, stale `Depends-On` removed, Fetch-Source green | — |
 | 38 | `upstream-xhci-hubs` | 5 | [#19862](https://github.com/apache/nuttx/pull/19862) | rebased onto 37; draft until 37 lands | 37 |
 | 42 | `upstream-edid-cea-physaddr` | 1 | — | ready to open | — |
 | 43 | `upstream-cec-framework` | 7 | — | ready to open | — |
@@ -57,8 +56,7 @@ options off. A fix is owed there.
 
 | # | Branch | Cmts | PR | Status | Depends on |
 |---|--------|-----:|----|--------|------------|
-| 3 | `eic7700x-feature-bringup` | 7 | [#19863](https://github.com/apache/nuttx/pull/19863) | **approved** | — |
-| 4 | `eic7700x-feature-clk` | 3 | [#19865](https://github.com/apache/nuttx/pull/19865) | draft — arch commit only, master-based; CI composes with 3 via `Depends-On:` (verified green); the two board commits join after 3 merges | 3 |
+| 4 | `eic7700x-feature-clk` | 3 | [#19865](https://github.com/apache/nuttx/pull/19865) | draft — its dependency (3) merged; **stale `Depends-On: #19863` must come out of the body or Fetch-Source will fail** | — |
 | 5 | `eic7700x-feature-reset` | 2 | — | blocked | 3 |
 | 6 | `eic7700x-feature-pinctrl` | 2 | — | blocked | 3 |
 | 8 | `eic7700x-feature-pinctrl-procfs` | 2 | — | blocked | 6, 7 |
@@ -87,6 +85,8 @@ options off. A fix is owed there.
 
 | Merged | PR | Branch | Change |
 |--------|----|--------|--------|
+| 2026-08-19 | [#19878](https://github.com/apache/nuttx/pull/19878) | `upstream-gpio-procfs` | list the registered pins in /proc/gpio |
+| 2026-08-19 | [#19863](https://github.com/apache/nuttx/pull/19863) | `eic7700x-feature-bringup` | EIC7700 EVB board, common board layout, kernel memory map, PLIC routing, enter on any hart |
 | 2026-08-18 | [#19893](https://github.com/apache/nuttx/pull/19893) | `upstream-thermal-devfreq` | cool a devfreq device instead of a cpufreq policy; INVALID table entries earn no cooling state |
 | 2026-08-18 | [#19890](https://github.com/apache/nuttx/pull/19890) | `upstream-sensors-tmp112-uorb` | TMP112 uORB interface |
 | 2026-08-18 | [#19889](https://github.com/apache/nuttx/pull/19889) | `upstream-rtc-pcf8563` | PCF8563 external I2C RTC driver |
