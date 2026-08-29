@@ -33,10 +33,10 @@ These touch no EIC7700X code and can be reviewed by anyone.
 | # | Branch | Cmts | PR | Status | Depends on |
 |---|--------|-----:|----|--------|------------|
 | 20 | `upstream-uorb-power-types` | 1 | — | ready to open | — |
-| 21 | `upstream-regulator-mpq8785` | 1 | — | blocked — char device dropped; input voltage, output current, temperature and status now report through 12's `describe` hook | 12 |
+| 21 | `upstream-regulator-mpq8785` | 1 | — | **ready to open** — 12 merged, so no longer blocked | — |
 | 22 | `upstream-regulator-mpq8785-uorb` | 1 | — | blocked — rebuilt as a pure addition on top of 21, so `describe` and the uORB topics coexist | 20, 21 |
 | 24 | `upstream-sensors-ina226-uorb` | 1 | — | blocked | 20 |
-| 37 | `upstream-xhci-datapath` | 21 | [#19861](https://github.com/apache/nuttx/pull/19861) | **in review, action on us** — CI green (51), mergeable; 7 unaddressed inline comments from 2026-08-18 (commit-split churn, debug macros) | — |
+| 37 | `upstream-xhci-datapath` | 21 | [#19861](https://github.com/apache/nuttx/pull/19861) | in review — commit-split churn fixed and pushed (interval caller moved, `xhci_dma_direct` round trip removed, dangling comment); **`msvc` CI failure unexplained**; jerpelea's CHANGES_REQUESTED is stale, needs re-review | — |
 | 38 | `upstream-xhci-hubs` | 5 | [#19862](https://github.com/apache/nuttx/pull/19862) | draft until 37 lands; CI green, `Depends-On: #19861` correct | 37 |
 | 42 | `upstream-edid-cea-physaddr` | 1 | — | ready to open | — |
 | 43 | `upstream-cec-framework` | 7 | — | ready to open | — |
@@ -53,12 +53,12 @@ options off. A fix is owed there.
 
 | # | Branch | Cmts | PR | Status | Depends on |
 |---|--------|-----:|----|--------|------------|
-| 4 | `eic7700x-feature-clk` | 3 | [#19865](https://github.com/apache/nuttx/pull/19865) | draft — dependency merged; **stale `Depends-On: #19863` must come out of the body**; then un-draft and ask acassis to re-review (his CHANGES_REQUESTED is stale) | — |
-| 5 | `eic7700x-feature-reset` | 2 | — | blocked | 3 |
-| 6 | `eic7700x-feature-pinctrl` | 2 | — | blocked | 3 |
-| 8 | `eic7700x-feature-pinctrl-procfs` | 2 | — | blocked | 6, 7 |
-| 10 | `eic7700x-feature-reset-procfs` | 2 | — | blocked | 5, 9 |
-| 13 | `eic7700x-feature-gpio` | 2 | — | blocked | 3, 6, 11 |
+| 4 | `eic7700x-feature-clk` | 4 | [#19865](https://github.com/apache/nuttx/pull/19865) | **open** — rebased onto master (was 262 behind), the two dropped board commits restored (startup clock report, starpro64 UART clock 198144000->200000000 which master still lacks), plus a style commit for pre-existing nxstyle errors; `Fetch-Source` red mark is stale, needs a rerun; acassis's CHANGES_REQUESTED is stale | — |
+| 5 | `eic7700x-feature-reset` | 2 | — | **ready to open** — 3 merged | — |
+| 6 | `eic7700x-feature-pinctrl` | 2 | — | **ready to open** — 3 merged; opening it unblocks 8 and 13 | — |
+| 8 | `eic7700x-feature-pinctrl-procfs` | 2 | — | blocked on 6 only (7 merged) | 6 |
+| 10 | `eic7700x-feature-reset-procfs` | 2 | — | blocked on 5 only (9 merged) | 5 |
+| 13 | `eic7700x-feature-gpio` | 2 | — | blocked on 6 only (3, 11 merged) | 6 |
 | 15 | `eic7700x-feature-mshc` | 3 | — | blocked | 3, 4, 14 |
 | 16 | `eic7700x-feature-ethernet` | 2 | — | blocked | 3, 4, 15 |
 | 17 | `eic7700x-feature-leds` | 1 | — | blocked | 3, 13, 15 |
