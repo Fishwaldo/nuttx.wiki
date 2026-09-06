@@ -57,8 +57,7 @@ options off. A fix is owed there.
 | # | Branch | Cmts | PR | Status | Depends on |
 |---|--------|-----:|----|--------|------------|
 | 5 | `eic7700x-feature-reset-pr` | 4 | [#20062](https://github.com/apache/nuttx/pull/20062) | in review — the reset provider plus `/proc/reset`, the procfs branch folded in so it ships with the driver that provides it. Startup output is a one-line banner beside the clock tree's, `reset: 324 lines, 117 held` | ~~3~~, ~~4~~ |
-| 6 | `eic7700x-feature-pinctrl` | 2 | — | **ready to open** — opening it unblocks 8 and 13 | ~~3~~, ~~4~~ |
-| 8 | `eic7700x-feature-pinctrl-procfs` | 2 | — | blocked | 6, ~~7~~ |
+| 6 | `eic7700x-feature-pinctrl-pr` | 4 | [#20063](https://github.com/apache/nuttx/pull/20063) | in review; row 8 folded in, so the procfs work ships with the driver that provides it. Opening it unblocks 13 | ~~3~~, ~~4~~ |
 | 13 | `eic7700x-feature-gpio` | 2 | — | blocked | 6, ~~3~~, ~~11~~ |
 | 15 | `eic7700x-feature-mshc` | 3 | — | **ready to open** | ~~3~~, ~~4~~, ~~14~~ |
 | 16 | `eic7700x-feature-ethernet` | 2 | — | blocked | ~~3~~, ~~4~~, 15 |
