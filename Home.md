@@ -53,10 +53,9 @@ options off. A fix is owed there.
 
 | # | Branch | Cmts | PR | Status | Depends on |
 |---|--------|-----:|----|--------|------------|
-| 5 | `eic7700x-feature-reset` | 2 | — | **ready to open** — 3 and 4 merged | — |
+| 5 | `eic7700x-feature-reset` | 4 | — | **ready to open** — 3 and 4 merged. Row 10 (`eic7700x-feature-reset-procfs`) folded in here, so the procfs work ships with the driver that provides it rather than as a separate branch. Rebased onto master, builds and boots on the EVB, `/proc/reset` verified naming all 324 lines, checkpatch clean in CI range mode | — |
 | 6 | `eic7700x-feature-pinctrl` | 2 | — | **ready to open** — 3 and 4 merged; opening it unblocks 8 and 13 | — |
 | 8 | `eic7700x-feature-pinctrl-procfs` | 2 | — | blocked on 6 only (7 merged) | 6 |
-| 10 | `eic7700x-feature-reset-procfs` | 2 | — | blocked on 5 only (9 merged) | 5 |
 | 13 | `eic7700x-feature-gpio` | 2 | — | blocked on 6 only (3, 11 merged) | 6 |
 | 15 | `eic7700x-feature-mshc` | 3 | — | blocked | 3, 4, 14 |
 | 16 | `eic7700x-feature-ethernet` | 2 | — | blocked | 3, 4, 15 |
