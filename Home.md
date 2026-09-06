@@ -93,13 +93,13 @@ Dependencies](https://nuttx.apache.org/docs/latest/testing/nuttx-ci.html).
 | 27 | `eic7700x-feature-pvt` | 1 | — | **ready to open** | ~~3~~, ~~4~~ |
 | 28 | `eic7700x-feature-pwm` | 1 | — | blocked | ~~3~~, ~~4~~, 13 |
 | 29 | `eic7700x-feature-fan` | 1 | — | blocked | 28 |
-| 30 | `eic7700x-feature-cpuclk` | 1 | — | **ready to open** | ~~3~~, ~~4~~ |
+| 30 | `eic7700x-feature-cpuclk-pr` | 1 | [#20065](https://github.com/apache/nuttx/pull/20065) | in review; measures the cores and sets them to the vendor's operating points, and corrects the core selector's parent in the merged clock tree | ~~3~~, ~~4~~ |
 | 31 | `eic7700x-feature-watchdog` | 1 | — | **ready to open** | ~~3~~, ~~4~~ |
 | 32 | `eic7700x-feature-rtc` | 1 | — | **ready to open** | ~~3~~, ~~4~~ |
 | 33 | `eic7700x-feature-timer` | 1 | — | **ready to open** | ~~3~~, ~~4~~ |
 | 34 | `eic7700x-feature-hdmi` | 2 | — | **WIP** — EDID is unreadable on this board | ~~3~~, ~~4~~ |
 | 39 | `eic7700x-feature-usb` | 2 | — | blocked | ~~3~~, ~~4~~, 15, 16, ~~35~~, ~~36~~, 37, 38 |
-| 41 | `eic7700x-feature-devfreq` | 1 | — | blocked | ~~3~~, 29, ~~40~~ |
+| 41 | `eic7700x-feature-devfreq` | 1 | — | blocked; calls `eic7700x_cpuclk_setrate()`, so 30 was missing from the list below | 30, 29, ~~3~~, ~~40~~ |
 | 44 | `eic7700x-feature-hpd` | 3 | — | blocked | 34 |
 | 45 | `eic7700x-feature-cec` | 2 | — | blocked | ~~3~~, ~~4~~, 42, 43, 44 |
 
