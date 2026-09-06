@@ -11,7 +11,7 @@ without the review diff dragging in other branches. See
 [Pull Request Dependencies](https://nuttx.apache.org/docs/latest/testing/nuttx-ci.html)
 in the NuttX CI documentation.
 
-**Last updated: 2026-08-29**
+**Last updated: 2026-09-06**
 
 ## Legend
 
@@ -36,8 +36,8 @@ These touch no EIC7700X code and can be reviewed by anyone.
 | 21 | `upstream-regulator-mpq8785` | 1 | — | **ready to open** — 12 merged, so no longer blocked | — |
 | 22 | `upstream-regulator-mpq8785-uorb` | 1 | — | blocked — rebuilt as a pure addition on top of 21, so `describe` and the uORB topics coexist | 20, 21 |
 | 24 | `upstream-sensors-ina226-uorb` | 1 | — | blocked | 20 |
-| 37 | `upstream-xhci-datapath` | 21 | [#19861](https://github.com/apache/nuttx/pull/19861) | in review — commit-split churn fixed and pushed (interval caller moved, `xhci_dma_direct` round trip removed, dangling comment); **`msvc` CI failure unexplained**; jerpelea's CHANGES_REQUESTED is stale, needs re-review | — |
-| 38 | `upstream-xhci-hubs` | 5 | [#19862](https://github.com/apache/nuttx/pull/19862) | draft until 37 lands; CI green, `Depends-On: #19861` correct | 37 |
+| 37 | `upstream-xhci-datapath` | 21 | [#19861](https://github.com/apache/nuttx/pull/19861) | in review — **CI fully green** (51/53, `identical` and `macOS` skipped); the earlier `msvc` failure resolved itself once the run completed. xiaoxiang answered "OK" to the multi-transfer refactor being deferred to its own PR. Only open point is the syslog-vs-debug-macro question, awaiting our reply; jerpelea's CHANGES_REQUESTED (2026-08-17) predates every fix and needs a re-review | — |
+| 38 | `upstream-xhci-hubs` | 5 | [#19862](https://github.com/apache/nuttx/pull/19862) | draft until 37 lands; CI green. Body still counts 28 prerequisite commits across #19745, #19860 and #19861 — the first two have merged, so that sentence needs correcting when it comes out of draft | 37 |
 | 42 | `upstream-edid-cea-physaddr` | 1 | — | ready to open | — |
 | 43 | `upstream-cec-framework` | 7 | — | ready to open | — |
 
@@ -53,9 +53,8 @@ options off. A fix is owed there.
 
 | # | Branch | Cmts | PR | Status | Depends on |
 |---|--------|-----:|----|--------|------------|
-| 4 | `eic7700x-feature-clk` | 4 | [#19865](https://github.com/apache/nuttx/pull/19865) | **open** — rebased onto master (was 262 behind), the two dropped board commits restored (startup clock report, starpro64 UART clock 198144000->200000000 which master still lacks), plus a style commit for pre-existing nxstyle errors; `Fetch-Source` red mark is stale, needs a rerun; acassis's CHANGES_REQUESTED is stale | — |
-| 5 | `eic7700x-feature-reset` | 2 | — | **ready to open** — 3 merged | — |
-| 6 | `eic7700x-feature-pinctrl` | 2 | — | **ready to open** — 3 merged; opening it unblocks 8 and 13 | — |
+| 5 | `eic7700x-feature-reset` | 2 | — | **ready to open** — 3 and 4 merged | — |
+| 6 | `eic7700x-feature-pinctrl` | 2 | — | **ready to open** — 3 and 4 merged; opening it unblocks 8 and 13 | — |
 | 8 | `eic7700x-feature-pinctrl-procfs` | 2 | — | blocked on 6 only (7 merged) | 6 |
 | 10 | `eic7700x-feature-reset-procfs` | 2 | — | blocked on 5 only (9 merged) | 5 |
 | 13 | `eic7700x-feature-gpio` | 2 | — | blocked on 6 only (3, 11 merged) | 6 |
@@ -64,14 +63,14 @@ options off. A fix is owed there.
 | 17 | `eic7700x-feature-leds` | 1 | — | blocked | 3, 13, 15 |
 | 18 | `eic7700x-feature-i2c` | 2 | — | blocked | 15, 17 |
 | 25 | `eic7700x-feature-i2c-devices` | 1 | — | blocked | 18, 19, 22, 23, 24 |
-| 26 | `eic7700x-feature-spi-devices` | 2 | — | blocked | 3, 4 |
-| 27 | `eic7700x-feature-pvt` | 1 | — | blocked | 3, 4 |
+| 26 | `eic7700x-feature-spi-devices` | 2 | — | **ready to open** — 3 and 4 merged, so no prerequisite is left | 3, 4 |
+| 27 | `eic7700x-feature-pvt` | 1 | — | **ready to open** — 3 and 4 merged, so no prerequisite is left | 3, 4 |
 | 28 | `eic7700x-feature-pwm` | 1 | — | blocked | 3, 4, 13 |
 | 29 | `eic7700x-feature-fan` | 1 | — | blocked | 28 |
-| 30 | `eic7700x-feature-cpuclk` | 1 | — | blocked | 3, 4 |
-| 31 | `eic7700x-feature-watchdog` | 1 | — | blocked | 3, 4 |
-| 32 | `eic7700x-feature-rtc` | 1 | — | blocked — on-die clock is now `/dev/rtc0`, and carries the `up_rtc_initialize()` stub | 3, 4 |
-| 33 | `eic7700x-feature-timer` | 1 | — | blocked | 3, 4 |
+| 30 | `eic7700x-feature-cpuclk` | 1 | — | **ready to open** — 3 and 4 merged, so no prerequisite is left | 3, 4 |
+| 31 | `eic7700x-feature-watchdog` | 1 | — | **ready to open** — 3 and 4 merged, so no prerequisite is left | 3, 4 |
+| 32 | `eic7700x-feature-rtc` | 1 | — | **ready to open** — 3 and 4 merged, so no prerequisite is left | 3, 4 |
+| 33 | `eic7700x-feature-timer` | 1 | — | **ready to open** — 3 and 4 merged, so no prerequisite is left | 3, 4 |
 | 34 | `eic7700x-feature-hdmi` | 2 | — | **WIP** — EDID is unreadable on this board | 3, 4 |
 | 39 | `eic7700x-feature-usb` | 2 | — | blocked | 3, 4, 15, 16, 35-38 |
 | 41 | `eic7700x-feature-devfreq` | 1 | — | blocked | 3, 29, 40 |
@@ -82,6 +81,7 @@ options off. A fix is owed there.
 
 | Merged | PR | Branch | Change |
 |--------|----|--------|--------|
+| 2026-09-04 | [#19865](https://github.com/apache/nuttx/pull/19865) | `eic7700x-feature-clk` | describe the EIC7700X clock tree; 264 clocks, the startup clock report, and the starpro64 UART clock corrected to 200000000 |
 | 2026-08-24 | [#19857](https://github.com/apache/nuttx/pull/19857) | `upstream-libc-string-align` | copy and compare by words when pointers agree on alignment, across all nine BSD string functions |
 | 2026-08-21 | [#19876](https://github.com/apache/nuttx/pull/19876) | `upstream-reset-procfs` | reset line read-back and a /proc/reset entry |
 | 2026-08-21 | [#19871](https://github.com/apache/nuttx/pull/19871) | `upstream-pinctrl-procfs` | pad read-back via a structured get_pad op, PINCTRLC_GETPAD, and /proc/pinctrl |
