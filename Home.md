@@ -24,6 +24,9 @@ in the NuttX CI documentation.
 | draft | PR open but not for review yet |
 | ready to open | verified on hardware, no unopened prerequisite |
 | blocked | complete, but a prerequisite is not upstream yet |
+
+A dependency struck through in the last column is already in master.  A row
+whose dependencies are all struck through has nothing left to wait for.
 | WIP | works, but not finished enough to offer upstream |
 
 ## Upstream (generic) changes
@@ -33,11 +36,11 @@ These touch no EIC7700X code and can be reviewed by anyone.
 | # | Branch | Cmts | PR | Status | Depends on |
 |---|--------|-----:|----|--------|------------|
 | 20 | `upstream-uorb-power-types` | 1 | — | ready to open | — |
-| 21 | `upstream-regulator-mpq8785` | 1 | — | **ready to open** — 12 merged, so no longer blocked | — |
+| 21 | `upstream-regulator-mpq8785` | 1 | — | **ready to open** | ~~12~~ |
 | 22 | `upstream-regulator-mpq8785-uorb` | 1 | — | blocked — rebuilt as a pure addition on top of 21, so `describe` and the uORB topics coexist | 20, 21 |
 | 24 | `upstream-sensors-ina226-uorb` | 1 | — | blocked | 20 |
 | 37 | `upstream-xhci-datapath` | 21 | [#19861](https://github.com/apache/nuttx/pull/19861) | in review — **CI fully green** (51/53, `identical` and `macOS` skipped); the earlier `msvc` failure resolved itself once the run completed. xiaoxiang answered "OK" to the multi-transfer refactor being deferred to its own PR. Only open point is the syslog-vs-debug-macro question, awaiting our reply; jerpelea's CHANGES_REQUESTED (2026-08-17) predates every fix and needs a re-review | — |
-| 38 | `upstream-xhci-hubs` | 5 | [#19862](https://github.com/apache/nuttx/pull/19862) | draft until 37 lands; CI green. Body still counts 28 prerequisite commits across #19745, #19860 and #19861 — the first two have merged, so that sentence needs correcting when it comes out of draft | 37 |
+| 38 | `upstream-xhci-hubs` | 5 | [#19862](https://github.com/apache/nuttx/pull/19862) | draft until 37 lands; CI green. Body's prerequisite-commit count needs correcting when it comes out of draft | 37 |
 | 42 | `upstream-edid-cea-physaddr` | 1 | — | ready to open | — |
 | 43 | `upstream-cec-framework` | 7 | — | ready to open | — |
 
@@ -53,28 +56,28 @@ options off. A fix is owed there.
 
 | # | Branch | Cmts | PR | Status | Depends on |
 |---|--------|-----:|----|--------|------------|
-| 5 | `eic7700x-feature-reset-pr` | 4 | — | **ready to open** — 3 and 4 merged. Row 10 folded in, so the procfs work ships with the driver that provides it. The startup verify table is gone: it printed nine lines and cried wolf on `hsp_axi`/`npu_axi` every boot, whose expectations assumed a cold SoC rather than a board that TFTP-boots after U-Boot. Replaced by a one-line banner beside the clock tree's, `reset: 324 lines, 117 held`, with `DEBUG_RESET_ERROR` on and `_INFO` off exactly as merged clk ships. Also fixes `RESET_PROCFS` silently dropping for want of `FS_PROCFS_REGISTER`. Rebased onto master, builds and boots on the EVB, `/proc/reset` verified, checkpatch clean in CI range mode | — |
-| 6 | `eic7700x-feature-pinctrl` | 2 | — | **ready to open** — 3 and 4 merged; opening it unblocks 8 and 13 | — |
-| 8 | `eic7700x-feature-pinctrl-procfs` | 2 | — | blocked on 6 only (7 merged) | 6 |
-| 13 | `eic7700x-feature-gpio` | 2 | — | blocked on 6 only (3, 11 merged) | 6 |
-| 15 | `eic7700x-feature-mshc` | 3 | — | blocked | 3, 4, 14 |
-| 16 | `eic7700x-feature-ethernet` | 2 | — | blocked | 3, 4, 15 |
-| 17 | `eic7700x-feature-leds` | 1 | — | blocked | 3, 13, 15 |
+| 5 | `eic7700x-feature-reset-pr` | 4 | [#20062](https://github.com/apache/nuttx/pull/20062) | in review — the reset provider plus `/proc/reset`, the procfs branch folded in so it ships with the driver that provides it. Startup output is a one-line banner beside the clock tree's, `reset: 324 lines, 117 held` | ~~3~~, ~~4~~ |
+| 6 | `eic7700x-feature-pinctrl` | 2 | — | **ready to open** — opening it unblocks 8 and 13 | ~~3~~, ~~4~~ |
+| 8 | `eic7700x-feature-pinctrl-procfs` | 2 | — | blocked | 6, ~~7~~ |
+| 13 | `eic7700x-feature-gpio` | 2 | — | blocked | 6, ~~3~~, ~~11~~ |
+| 15 | `eic7700x-feature-mshc` | 3 | — | **ready to open** | ~~3~~, ~~4~~, ~~14~~ |
+| 16 | `eic7700x-feature-ethernet` | 2 | — | blocked | ~~3~~, ~~4~~, 15 |
+| 17 | `eic7700x-feature-leds` | 1 | — | blocked | ~~3~~, 13, 15 |
 | 18 | `eic7700x-feature-i2c` | 2 | — | blocked | 15, 17 |
-| 25 | `eic7700x-feature-i2c-devices` | 1 | — | blocked | 18, 19, 22, 23, 24 |
-| 26 | `eic7700x-feature-spi-devices` | 2 | — | **ready to open** — 3 and 4 merged, so no prerequisite is left | 3, 4 |
-| 27 | `eic7700x-feature-pvt` | 1 | — | **ready to open** — 3 and 4 merged, so no prerequisite is left | 3, 4 |
-| 28 | `eic7700x-feature-pwm` | 1 | — | blocked | 3, 4, 13 |
+| 25 | `eic7700x-feature-i2c-devices` | 1 | — | blocked | 18, ~~19~~, 22, ~~23~~, 24 |
+| 26 | `eic7700x-feature-spi-devices` | 2 | — | **ready to open** | ~~3~~, ~~4~~ |
+| 27 | `eic7700x-feature-pvt` | 1 | — | **ready to open** | ~~3~~, ~~4~~ |
+| 28 | `eic7700x-feature-pwm` | 1 | — | blocked | ~~3~~, ~~4~~, 13 |
 | 29 | `eic7700x-feature-fan` | 1 | — | blocked | 28 |
-| 30 | `eic7700x-feature-cpuclk` | 1 | — | **ready to open** — 3 and 4 merged, so no prerequisite is left | 3, 4 |
-| 31 | `eic7700x-feature-watchdog` | 1 | — | **ready to open** — 3 and 4 merged, so no prerequisite is left | 3, 4 |
-| 32 | `eic7700x-feature-rtc` | 1 | — | **ready to open** — 3 and 4 merged, so no prerequisite is left | 3, 4 |
-| 33 | `eic7700x-feature-timer` | 1 | — | **ready to open** — 3 and 4 merged, so no prerequisite is left | 3, 4 |
-| 34 | `eic7700x-feature-hdmi` | 2 | — | **WIP** — EDID is unreadable on this board | 3, 4 |
-| 39 | `eic7700x-feature-usb` | 2 | — | blocked | 3, 4, 15, 16, 35-38 |
-| 41 | `eic7700x-feature-devfreq` | 1 | — | blocked | 3, 29, 40 |
+| 30 | `eic7700x-feature-cpuclk` | 1 | — | **ready to open** | ~~3~~, ~~4~~ |
+| 31 | `eic7700x-feature-watchdog` | 1 | — | **ready to open** | ~~3~~, ~~4~~ |
+| 32 | `eic7700x-feature-rtc` | 1 | — | **ready to open** | ~~3~~, ~~4~~ |
+| 33 | `eic7700x-feature-timer` | 1 | — | **ready to open** | ~~3~~, ~~4~~ |
+| 34 | `eic7700x-feature-hdmi` | 2 | — | **WIP** — EDID is unreadable on this board | ~~3~~, ~~4~~ |
+| 39 | `eic7700x-feature-usb` | 2 | — | blocked | ~~3~~, ~~4~~, 15, 16, ~~35~~, ~~36~~, 37, 38 |
+| 41 | `eic7700x-feature-devfreq` | 1 | — | blocked | ~~3~~, 29, ~~40~~ |
 | 44 | `eic7700x-feature-hpd` | 3 | — | blocked | 34 |
-| 45 | `eic7700x-feature-cec` | 2 | — | blocked | 3, 4, 42, 43, 44 |
+| 45 | `eic7700x-feature-cec` | 2 | — | blocked | ~~3~~, ~~4~~, 42, 43, 44 |
 
 ## Merged
 
