@@ -44,13 +44,33 @@ These touch no EIC7700X code and can be reviewed by anyone.
 | 42 | `upstream-edid-cea-physaddr` | 1 | — | ready to open | — |
 | 43 | `upstream-cec-framework` | 7 | — | ready to open | — |
 
-`nuttx-apps`: `upstream-arch-libc-string` →
-[apps#3706](https://github.com/apache/nuttx-apps/pull/3706), in review.
-Independent of 1, but it is the benchmark 1's measurements come from. Its
-per-function tests call `perf_gettime()`, which is arch-internal and not in
-`syscall.csv`, so the app does not link in a kernel build; the benchmark
+### nuttx-apps branches
+
+`upstream-arch-libc-string` merged as
+[apps#3706](https://github.com/apache/nuttx-apps/pull/3706) on 2026-08-18,
+rebased so the local commits carry different SHAs. The local branch and its
+duplicate `fix/3706` are retired.
+
+**The fix it needs is still owed.** Its per-function tests call
+`perf_gettime()`, which is arch-internal and still absent from
+`syscall.csv`, so the app does not link in a kernel build. The benchmark
 itself is fine with `CONFIG_TESTING_ARCH_LIBC_BENCH=y` and the per-function
-options off. A fix is owed there.
+options off. Verified still true 2026-09-06.
+
+Unopened apps work, five commits across three independent lines:
+
+| Branch | Cmts | Change | Pairs with |
+|--------|-----:|--------|------------|
+| `upstream-cec-app` | 1 | `system/cec`: a CEC library and `cec-ctl` | 42, 43 |
+| `feat-uorb-power-types` | 1 | `system/uorb`: voltage, current and power topics | 20 |
+| `feat-uorb-format-print-extension` | 1 | `system/uorb`: select the printf extension the formats need | stacks on the above |
+| `feat-uorb-listener-usage` | 1 | `system/uorb`: correct the listener help's argument order | stacks on the above |
+| `upstream-lvgldemo-keypad` | 1 | `examples/lvgldemo`: offer a keyboard to the demos | none |
+
+The three uORB branches are stacked on each other, which is the arrangement
+reviewers objected to before; they want rebuilding as master-based branches
+with `Depends-On` before being opened. See [Pull Request
+Dependencies](https://nuttx.apache.org/docs/latest/testing/nuttx-ci.html).
 
 ## EIC7700X port
 
