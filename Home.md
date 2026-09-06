@@ -53,7 +53,7 @@ options off. A fix is owed there.
 
 | # | Branch | Cmts | PR | Status | Depends on |
 |---|--------|-----:|----|--------|------------|
-| 5 | `eic7700x-feature-reset` | 4 | — | **ready to open** — 3 and 4 merged. Row 10 (`eic7700x-feature-reset-procfs`) folded in here, so the procfs work ships with the driver that provides it rather than as a separate branch. Rebased onto master, builds and boots on the EVB, `/proc/reset` verified naming all 324 lines, checkpatch clean in CI range mode | — |
+| 5 | `eic7700x-feature-reset-pr` | 4 | — | **ready to open** — 3 and 4 merged. Row 10 folded in, so the procfs work ships with the driver that provides it. The startup verify table is gone: it printed nine lines and cried wolf on `hsp_axi`/`npu_axi` every boot, whose expectations assumed a cold SoC rather than a board that TFTP-boots after U-Boot. Replaced by a one-line banner beside the clock tree's, `reset: 324 lines, 117 held`, with `DEBUG_RESET_ERROR` on and `_INFO` off exactly as merged clk ships. Also fixes `RESET_PROCFS` silently dropping for want of `FS_PROCFS_REGISTER`. Rebased onto master, builds and boots on the EVB, `/proc/reset` verified, checkpatch clean in CI range mode | — |
 | 6 | `eic7700x-feature-pinctrl` | 2 | — | **ready to open** — 3 and 4 merged; opening it unblocks 8 and 13 | — |
 | 8 | `eic7700x-feature-pinctrl-procfs` | 2 | — | blocked on 6 only (7 merged) | 6 |
 | 13 | `eic7700x-feature-gpio` | 2 | — | blocked on 6 only (3, 11 merged) | 6 |
