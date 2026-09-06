@@ -27,6 +27,10 @@ in the NuttX CI documentation.
 
 A dependency struck through in the last column is already in master.  A row
 whose dependencies are all struck through has nothing left to wait for.
+
+Row numbers are stable: a merged branch leaves a gap rather than
+renumbering, and a branch split out of another takes its number with a
+letter, so 14b came out of 15.
 | WIP | works, but not finished enough to offer upstream |
 
 ## Upstream (generic) changes
@@ -79,7 +83,8 @@ Dependencies](https://nuttx.apache.org/docs/latest/testing/nuttx-ci.html).
 | 5 | `eic7700x-feature-reset-pr` | 4 | [#20062](https://github.com/apache/nuttx/pull/20062) | in review — the reset provider plus `/proc/reset`, the procfs branch folded in so it ships with the driver that provides it. Startup output is a one-line banner beside the clock tree's, `reset: 324 lines, 117 held` | ~~3~~, ~~4~~ |
 | 6 | `eic7700x-feature-pinctrl-pr` | 4 | [#20063](https://github.com/apache/nuttx/pull/20063) | in review; row 8 folded in, so the procfs work ships with the driver that provides it. Opening it unblocks 13 | ~~3~~, ~~4~~ |
 | 13 | `eic7700x-feature-gpio` | 2 | — | blocked | 6, ~~3~~, ~~11~~ |
-| 15 | `eic7700x-feature-mshc` | 3 | — | **ready to open** | ~~3~~, ~~4~~, ~~14~~ |
+| 14b | `eic7700x-feature-cache-pr` | 1 | — | **ready to open** — split out of 15, which it is a prerequisite of.  As part of 15 it never built alone: the Make.defs line that compiles it and its base address both sat in the mshc commit | — |
+| 15 | `eic7700x-feature-mshc-pr` | 2 | — | blocked.  Reset now goes through the provider instead of writing the control register, and the core clock rates come from the clock tree instead of being hardcoded.  Dependencies below were wrong: it needs 5, 6, 13 and 14b, none of them merged | 5, 6, 13, 14b, ~~3~~, ~~4~~, ~~14~~ |
 | 16 | `eic7700x-feature-ethernet` | 2 | — | blocked | ~~3~~, ~~4~~, 15 |
 | 17 | `eic7700x-feature-leds` | 1 | — | blocked | ~~3~~, 13, 15 |
 | 18 | `eic7700x-feature-i2c` | 2 | — | blocked | 15, 17 |
