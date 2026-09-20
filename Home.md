@@ -11,7 +11,7 @@ without the review diff dragging in other branches. See
 [Pull Request Dependencies](https://nuttx.apache.org/docs/latest/testing/nuttx-ci.html)
 in the NuttX CI documentation.
 
-**Last updated: 2026-09-07**
+**Last updated: 2026-09-20**
 
 ## Legend
 
@@ -47,11 +47,11 @@ These touch no EIC7700X code and can be reviewed by anyone.
 
 | # | Branch | Cmts | PR | Status | Depends on |
 |---|--------|-----:|----|--------|------------|
-| 20 | `upstream-uorb-power-types` | 1 | — | ready to open | — |
-| 21 | `upstream-regulator-mpq8785` | 1 | — | **ready to open** | ~~12~~ |
-| 22 | `upstream-regulator-mpq8785-uorb` | 1 | — | blocked — rebuilt as a pure addition on top of 21, so `describe` and the uORB topics coexist | 20, 21 |
-| 24 | `upstream-sensors-ina226-uorb` | 1 | — | blocked | 20 |
-| 37 | `upstream-xhci-datapath` | 21 | [#19861](https://github.com/apache/nuttx/pull/19861) | in review — **CI fully green** (51/53, `identical` and `macOS` skipped); the earlier `msvc` failure resolved itself once the run completed. xiaoxiang answered "OK" to the multi-transfer refactor being deferred to its own PR. Only open point is the syslog-vs-debug-macro question, awaiting our reply; jerpelea's CHANGES_REQUESTED (2026-08-17) predates every fix and needs a re-review | — |
+| 20 | `upstream-uorb-electrical-b16` | 1 | [#20203](https://github.com/apache/nuttx/pull/20203) | in review, opened 2026-09-20. Replaces `upstream-uorb-power-types`: apps master gained the topics themselves in `b93c94760`, so what was left to do upstream is the type, not the topics. Declares voltage, current, power, resistance and conductivity as `sensor_data_t` instead of `float`, so a fixed point build does not store a `b16_t` in a float field | — |
+| 21 | `upstream-regulator-mpq8785-pr` | 1 | — | **ready to open**; row 22 folded in, so the driver arrives with its uORB topics rather than as two PRs | ~~12~~, 20 |
+| 22 | `upstream-regulator-mpq8785-uorb` | — | — | folded into 21; there will be no separate uORB PR | — |
+| 24 | `upstream-sensors-ina226-uorb-pr` | 1 | — | **ready to open**; adds the uORB interface beside the existing character driver, which is already in master | 20 |
+| 37 | `upstream-xhci-datapath` | 21 | [#19861](https://github.com/apache/nuttx/pull/19861) | changes requested. Force-pushed 2026-09-20: `exclsem` renamed to `lock` on xiaoxiang's request, folded into the commit that adds the field, so the earlier green CI run predates the current head. xiaoxiang answered "OK" to the multi-transfer refactor being deferred to its own PR. Open point is the syslog-vs-debug-macro question, awaiting our reply; jerpelea's CHANGES_REQUESTED (2026-08-17) predates every fix and needs a re-review | — |
 | 38 | `upstream-xhci-hubs` | 5 | [#19862](https://github.com/apache/nuttx/pull/19862) | draft until 37 lands; CI green. Body's prerequisite-commit count needs correcting when it comes out of draft | 37 |
 | 42 | `upstream-edid-cea-physaddr` | 1 | — | ready to open | — |
 | 43 | `upstream-cec-framework` | 7 | — | ready to open | — |
@@ -69,20 +69,27 @@ duplicate `fix/3706` are retired.
 itself is fine with `CONFIG_TESTING_ARCH_LIBC_BENCH=y` and the per-function
 options off. Verified still true 2026-09-06.
 
-Unopened apps work, five commits across three independent lines:
+Apps work, six commits across five independent branches, two of them now open:
 
-| Branch | Cmts | Change | Pairs with |
-|--------|-----:|--------|------------|
-| `upstream-cec-app` | 1 | `system/cec`: a CEC library and `cec-ctl` | 42, 43 |
-| `feat-uorb-power-types` | 1 | `system/uorb`: voltage, current and power topics | 20 |
-| `feat-uorb-format-print-extension` | 1 | `system/uorb`: select the printf extension the formats need | stacks on the above |
-| `feat-uorb-listener-usage` | 1 | `system/uorb`: correct the listener help's argument order | stacks on the above |
-| `upstream-lvgldemo-keypad` | 1 | `examples/lvgldemo`: offer a keyboard to the demos | none |
+| Branch | Cmts | Change | PR / status |
+|--------|-----:|--------|-------------|
+| `upstream-uorb-format-extension` | 1 | `system/uorb`: select the printf extension the formats need | [apps#3792](https://github.com/apache/nuttx-apps/pull/3792), in review |
+| `upstream-sensortest-electrical-rows` | 2 | `system/sensortest`: rows for the voltage, current and power topics, and a blank line after the declarations in the ten print helpers | [apps#3793](https://github.com/apache/nuttx-apps/pull/3793), in review |
+| `feat-uorb-listener-usage` | 1 | `system/uorb`: correct the listener help's argument order | not opened; cherry-picks onto master cleanly |
+| `upstream-cec-app` | 1 | `system/cec`: a CEC library and `cec-ctl` | not opened; pairs with 42, 43 |
+| `upstream-lvgldemo-keypad` | 1 | `examples/lvgldemo`: offer a keyboard to the demos | not opened |
 
-The three uORB branches are stacked on each other, which is the arrangement
-reviewers objected to before; they want rebuilding as master-based branches
-with `Depends-On` before being opened. See [Pull Request
-Dependencies](https://nuttx.apache.org/docs/latest/testing/nuttx-ci.html).
+The two opened on 2026-09-20 were rebuilt as single-commit branches off apps
+master, rather than stacked on each other as reviewers objected to before.
+
+`feat-uorb-power-types` is retired. Apps master added the voltage, current
+and power topics itself in `b93c94760`, leaving only its sensortest rows
+still wanted, which is what `upstream-sensortest-electrical-rows` carries.
+
+Without apps#3792 the electrical topics cannot be read: `UORB_FORMAT`
+compiles in format strings that use `%pB` without selecting the extension
+that implements it, so `uorb_listener` prints a pointer. Without apps#3793
+`sensortest` rejects the node names outright.
 
 ## EIC7700X port
 
