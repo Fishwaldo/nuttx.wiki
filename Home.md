@@ -49,7 +49,6 @@ These touch no EIC7700X code and can be reviewed by anyone.
 |---|--------|-----:|----|--------|------------|
 | 20 | `upstream-uorb-electrical-b16` | 1 | [#20203](https://github.com/apache/nuttx/pull/20203) | in review, opened 2026-09-20. Replaces `upstream-uorb-power-types`: apps master gained the topics themselves in `b93c94760`, so what was left to do upstream is the type, not the topics. Declares voltage, current, power, resistance and conductivity as `sensor_data_t` instead of `float`, so a fixed point build does not store a `b16_t` in a float field | — |
 | 21 | `upstream-regulator-mpq8785-pr` | 1 | — | **ready to open**; row 22 folded in, so the driver arrives with its uORB topics rather than as two PRs | ~~12~~, 20 |
-| 22 | `upstream-regulator-mpq8785-uorb` | — | — | folded into 21; there will be no separate uORB PR | — |
 | 24 | `upstream-sensors-ina226-uorb-pr` | 1 | — | **ready to open**; adds the uORB interface beside the existing character driver, which is already in master | 20 |
 | 37 | `upstream-xhci-datapath` | 21 | [#19861](https://github.com/apache/nuttx/pull/19861) | changes requested. Force-pushed 2026-09-20: `exclsem` renamed to `lock` on xiaoxiang's request, folded into the commit that adds the field, so the earlier green CI run predates the current head. xiaoxiang answered "OK" to the multi-transfer refactor being deferred to its own PR. Open point is the syslog-vs-debug-macro question, awaiting our reply; jerpelea's CHANGES_REQUESTED (2026-08-17) predates every fix and needs a re-review | — |
 | 38 | `upstream-xhci-hubs` | 5 | [#19862](https://github.com/apache/nuttx/pull/19862) | draft until 37 lands; CI green. Body's prerequisite-commit count needs correcting when it comes out of draft | 37 |
@@ -102,7 +101,7 @@ that implements it, so `uorb_listener` prints a pointer. Without apps#3793
 | 16 | `eic7700x-feature-ethernet` | 2 | — | blocked | ~~3~~, ~~4~~, ~~14b~~, 5, 13, 15 |
 | 17 | `eic7700x-feature-leds` | 1 | — | blocked | ~~3~~, 6, 13, 15 |
 | 18 | `eic7700x-feature-i2c` | 2 | — | blocked | 5, 6, 13, 15, 17 |
-| 25 | `eic7700x-feature-i2c-devices` | 1 | — | blocked | ~~19~~, ~~23~~, 6, 18, 22, 24 |
+| 25 | `eic7700x-feature-i2c-devices` | 1 | — | blocked | ~~19~~, ~~23~~, 6, 18, 21, 24 |
 | 26 | `eic7700x-feature-spi-devices` | 2 | — | blocked | ~~3~~, ~~4~~, 5, 6, 13 |
 | 27 | `eic7700x-feature-pvt` | 1 | — | blocked | ~~3~~, ~~4~~, 5 |
 | 28 | `eic7700x-feature-pwm` | 1 | — | blocked | ~~3~~, ~~4~~, 5, 6, 13 |
