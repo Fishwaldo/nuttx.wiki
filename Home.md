@@ -92,22 +92,22 @@ Dependencies](https://nuttx.apache.org/docs/latest/testing/nuttx-ci.html).
 | 6 | `eic7700x-feature-pinctrl-pr` | 4 | [#20063](https://github.com/apache/nuttx/pull/20063) | in review; row 8 folded in, so the procfs work ships with the driver that provides it. Opening it unblocks 13 | ~~3~~, ~~4~~ |
 | 13 | `eic7700x-feature-gpio` | 2 | — | blocked | 6, ~~3~~, ~~11~~ |
 | 15 | `eic7700x-feature-mshc-pr` | 2 | — | blocked on 5, 6 and 13.  Reset goes through the provider rather than the control register and the core clock rates come from the clock tree; the L3 cache driver it needs split out as 14b and merged | ~~3~~, ~~4~~, ~~14b~~, ~~14~~, 5, 6, 13 |
-| 16 | `eic7700x-feature-ethernet` | 2 | — | blocked; dependencies re-derived from the code 2026-09-06 | ~~3~~, ~~4~~, ~~14b~~, 5, 13, 15 |
-| 17 | `eic7700x-feature-leds` | 1 | — | blocked; dependencies re-derived from the code 2026-09-06 | ~~3~~, 6, 13, 15 |
-| 18 | `eic7700x-feature-i2c` | 2 | — | blocked; dependencies re-derived from the code 2026-09-06 | 5, 6, 13, 15, 17 |
-| 25 | `eic7700x-feature-i2c-devices` | 1 | — | blocked; dependencies re-derived from the code 2026-09-06 | ~~19~~, ~~23~~, 6, 18, 22, 24 |
-| 26 | `eic7700x-feature-spi-devices` | 2 | — | blocked; dependencies re-derived from the code 2026-09-06 | ~~3~~, ~~4~~, 5, 6, 13 |
-| 27 | `eic7700x-feature-pvt` | 1 | — | blocked; dependencies re-derived from the code 2026-09-06 | ~~3~~, ~~4~~, 5 |
-| 28 | `eic7700x-feature-pwm` | 1 | — | blocked; dependencies re-derived from the code 2026-09-06 | ~~3~~, ~~4~~, 5, 6, 13 |
-| 29 | `eic7700x-feature-fan` | 1 | — | blocked; dependencies re-derived from the code 2026-09-06 | 5, 6, 27, 28 |
+| 16 | `eic7700x-feature-ethernet` | 2 | — | blocked | ~~3~~, ~~4~~, ~~14b~~, 5, 13, 15 |
+| 17 | `eic7700x-feature-leds` | 1 | — | blocked | ~~3~~, 6, 13, 15 |
+| 18 | `eic7700x-feature-i2c` | 2 | — | blocked | 5, 6, 13, 15, 17 |
+| 25 | `eic7700x-feature-i2c-devices` | 1 | — | blocked | ~~19~~, ~~23~~, 6, 18, 22, 24 |
+| 26 | `eic7700x-feature-spi-devices` | 2 | — | blocked | ~~3~~, ~~4~~, 5, 6, 13 |
+| 27 | `eic7700x-feature-pvt` | 1 | — | blocked | ~~3~~, ~~4~~, 5 |
+| 28 | `eic7700x-feature-pwm` | 1 | — | blocked | ~~3~~, ~~4~~, 5, 6, 13 |
+| 29 | `eic7700x-feature-fan` | 1 | — | blocked | 5, 6, 27, 28 |
 | 31 | `eic7700x-feature-watchdog` | 1 | — | **ready to open** | ~~3~~, ~~4~~ |
-| 32 | `eic7700x-feature-rtc` | 1 | — | blocked; dependencies re-derived from the code 2026-09-06 | ~~3~~, ~~4~~, 13 |
-| 33 | `eic7700x-feature-timer` | 1 | — | blocked; dependencies re-derived from the code 2026-09-06 | ~~3~~, ~~4~~, 5, 13 |
-| 34 | `eic7700x-feature-hdmi` | 2 | — | **WIP** — EDID is unreadable on this board; dependencies re-derived from the code 2026-09-06 | ~~3~~, ~~4~~, 5 |
-| 39 | `eic7700x-feature-usb` | 2 | — | blocked; dependencies re-derived from the code 2026-09-06 | ~~3~~, ~~4~~, ~~35~~, ~~36~~, 5, 6, 15, 16, 37, 38 |
-| 41 | `eic7700x-feature-devfreq` | 1 | — | blocked; calls `eic7700x_cpuclk_setrate()`, so 30 was missing from the list below; dependencies re-derived from the code 2026-09-06 | ~~3~~, ~~30~~, ~~40~~, 27, 29 |
+| 32 | `eic7700x-feature-rtc` | 1 | — | blocked | ~~3~~, ~~4~~, 13 |
+| 33 | `eic7700x-feature-timer` | 1 | — | blocked | ~~3~~, ~~4~~, 5, 13 |
+| 34 | `eic7700x-feature-hdmi` | 2 | — | **WIP** — EDID is unreadable on this board | ~~3~~, ~~4~~, 5 |
+| 39 | `eic7700x-feature-usb` | 2 | — | blocked | ~~3~~, ~~4~~, ~~35~~, ~~36~~, 5, 6, 15, 16, 37, 38 |
+| 41 | `eic7700x-feature-devfreq` | 1 | — | blocked; calls `eic7700x_cpuclk_setrate()`, so 30 was missing from the list below | ~~3~~, ~~30~~, ~~40~~, 27, 29 |
 | 44 | `eic7700x-feature-hpd` | 3 | — | blocked | 34 |
-| 45 | `eic7700x-feature-cec` | 2 | — | blocked; dependencies re-derived from the code 2026-09-06 | ~~3~~, ~~4~~, 6, 34, 42, 43, 44 |
+| 45 | `eic7700x-feature-cec` | 2 | — | blocked | ~~3~~, ~~4~~, 6, 34, 42, 43, 44 |
 
 ## Merged
 
