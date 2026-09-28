@@ -47,8 +47,8 @@ These touch no EIC7700X code and can be reviewed by anyone.
 
 | # | Branch | Cmts | PR | Status | Depends on |
 |---|--------|-----:|----|--------|------------|
-| 21 | `upstream-regulator-mpq8785-pr` | 1 | — | **ready to open**; row 22 folded in, so the driver arrives with its uORB topics rather than as two PRs | ~~12~~, ~~20~~ |
-| 24 | `upstream-sensors-ina226-uorb-pr` | 1 | — | **ready to open**; adds the uORB interface beside the existing character driver, which is already in master | ~~20~~ |
+| 21 | `upstream-regulator-mpq8785-pr` | 1 | [#20378](https://github.com/apache/nuttx/pull/20378) | in review, opened 2026-09-28; row 22 folded in, so the driver arrives with its uORB topics rather than as two PRs. Only the read paths are exercised on hardware: the rail it is fitted to supplies an NPU core, so no voltage was ever commanded | ~~12~~, ~~20~~ |
+| 24 | `upstream-sensors-ina226-uorb-pr` | 1 | [#20379](https://github.com/apache/nuttx/pull/20379) | in review, opened 2026-09-28; adds the uORB interface beside the existing character driver, which is already in master | ~~20~~ |
 | 38 | `upstream-xhci-hubs` | 5 | [#19862](https://github.com/apache/nuttx/pull/19862) | in review, out of draft 2026-09-28 now that ~~37~~ is in master. Rebased onto master, which dropped the twenty-one commits of ~~37~~ and left the five that are its own; the body's stale prerequisite-commit paragraph and its satisfied `Depends-On` were removed | ~~37~~ |
 | 42 | `upstream-edid-cea-physaddr` | 1 | — | ready to open | — |
 | 43 | `upstream-cec-framework` | 7 | — | ready to open | — |
@@ -82,7 +82,7 @@ apps#3793.
 
 | # | Branch | Cmts | PR | Status | Depends on |
 |---|--------|-----:|----|--------|------------|
-| 6 | `eic7700x-feature-pinctrl-pr` | 4 | [#20063](https://github.com/apache/nuttx/pull/20063) | in review; row 8 folded in, so the procfs work ships with the driver that provides it. Opening it unblocks 13 | ~~3~~, ~~4~~ |
+| 6 | `eic7700x-feature-pinctrl-pr` | 4 | [#20063](https://github.com/apache/nuttx/pull/20063) | in review; row 8 folded in, so the procfs work ships with the driver that provides it. Opening it unblocks 13. Rebased 2026-09-28 after ~~5~~ merged: both had added a block at the same anchor in the Kconfig, both Make.defs, `eic7700x_start.c`, `eic7700x_boot.c` and both defconfigs | ~~3~~, ~~4~~ |
 | 13 | `eic7700x-feature-gpio` | 2 | — | blocked | 6, ~~3~~, ~~11~~ |
 | 15 | `eic7700x-feature-mshc-pr` | 2 | — | blocked on 6 and 13.  Reset goes through the provider rather than the control register and the core clock rates come from the clock tree; the L3 cache driver it needs split out as 14b and merged | ~~3~~, ~~4~~, ~~14b~~, ~~14~~, ~~5~~, 6, 13 |
 | 16 | `eic7700x-feature-ethernet` | 2 | — | blocked | ~~3~~, ~~4~~, ~~14b~~, ~~5~~, 13, 15 |
@@ -93,7 +93,7 @@ apps#3793.
 | 27 | `eic7700x-feature-pvt` | 1 | — | **ready to open** | ~~3~~, ~~4~~, ~~5~~ |
 | 28 | `eic7700x-feature-pwm` | 1 | — | blocked | ~~3~~, ~~4~~, ~~5~~, 6, 13 |
 | 29 | `eic7700x-feature-fan` | 1 | — | blocked | ~~5~~, 6, 27, 28 |
-| 31 | `eic7700x-feature-watchdog` | 1 | — | **ready to open** | ~~3~~, ~~4~~ |
+| 31 | `eic7700x-feature-watchdog-pr` | 2 | [#20380](https://github.com/apache/nuttx/pull/20380) | in review, opened 2026-09-28. Rebuilt master-based and split by layer, arch driver then board registration, matching how ~~5~~ and 6 went up. Watchdog bite, `board_reset()` and all three reset causes verified on the EVB | ~~3~~, ~~4~~, ~~5~~ |
 | 32 | `eic7700x-feature-rtc` | 1 | — | blocked | ~~3~~, ~~4~~, 13 |
 | 33 | `eic7700x-feature-timer` | 1 | — | blocked | ~~3~~, ~~4~~, ~~5~~, 13 |
 | 34 | `eic7700x-feature-hdmi` | 2 | — | **WIP** — EDID is unreadable on this board | ~~3~~, ~~4~~, ~~5~~ |
