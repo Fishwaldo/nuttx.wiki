@@ -11,7 +11,7 @@ without the review diff dragging in other branches. See
 [Pull Request Dependencies](https://nuttx.apache.org/docs/latest/testing/nuttx-ci.html)
 in the NuttX CI documentation.
 
-**Last updated: 2026-09-20**
+**Last updated: 2026-09-28**
 
 ## Legend
 
@@ -47,11 +47,9 @@ These touch no EIC7700X code and can be reviewed by anyone.
 
 | # | Branch | Cmts | PR | Status | Depends on |
 |---|--------|-----:|----|--------|------------|
-| 20 | `upstream-uorb-electrical-b16` | 1 | [#20203](https://github.com/apache/nuttx/pull/20203) | in review, opened 2026-09-20. Replaces `upstream-uorb-power-types`: apps master gained the topics themselves in `b93c94760`, so what was left to do upstream is the type, not the topics. Declares voltage, current, power, resistance and conductivity as `sensor_data_t` instead of `float`, so a fixed point build does not store a `b16_t` in a float field | — |
-| 21 | `upstream-regulator-mpq8785-pr` | 1 | — | **ready to open**; row 22 folded in, so the driver arrives with its uORB topics rather than as two PRs | ~~12~~, 20 |
-| 24 | `upstream-sensors-ina226-uorb-pr` | 1 | — | **ready to open**; adds the uORB interface beside the existing character driver, which is already in master | 20 |
-| 37 | `upstream-xhci-datapath` | 21 | [#19861](https://github.com/apache/nuttx/pull/19861) | changes requested. Force-pushed 2026-09-20: `exclsem` renamed to `lock` on xiaoxiang's request, folded into the commit that adds the field, so the earlier green CI run predates the current head. xiaoxiang answered "OK" to the multi-transfer refactor being deferred to its own PR. Open point is the syslog-vs-debug-macro question, awaiting our reply; jerpelea's CHANGES_REQUESTED (2026-08-17) predates every fix and needs a re-review | — |
-| 38 | `upstream-xhci-hubs` | 5 | [#19862](https://github.com/apache/nuttx/pull/19862) | draft until 37 lands; CI green. Body's prerequisite-commit count needs correcting when it comes out of draft | 37 |
+| 21 | `upstream-regulator-mpq8785-pr` | 1 | — | **ready to open**; row 22 folded in, so the driver arrives with its uORB topics rather than as two PRs | ~~12~~, ~~20~~ |
+| 24 | `upstream-sensors-ina226-uorb-pr` | 1 | — | **ready to open**; adds the uORB interface beside the existing character driver, which is already in master | ~~20~~ |
+| 38 | `upstream-xhci-hubs` | 5 | [#19862](https://github.com/apache/nuttx/pull/19862) | in review, out of draft 2026-09-28 now that ~~37~~ is in master. Rebased onto master, which dropped the twenty-one commits of ~~37~~ and left the five that are its own; the body's stale prerequisite-commit paragraph and its satisfied `Depends-On` were removed | ~~37~~ |
 | 42 | `upstream-edid-cea-physaddr` | 1 | — | ready to open | — |
 | 43 | `upstream-cec-framework` | 7 | — | ready to open | — |
 
@@ -68,49 +66,38 @@ duplicate `fix/3706` are retired.
 itself is fine with `CONFIG_TESTING_ARCH_LIBC_BENCH=y` and the per-function
 options off. Verified still true 2026-09-06.
 
-Apps work, six commits across five independent branches, two of them now open:
+Apps work, three commits across three independent branches, none opened:
 
 | Branch | Cmts | Change | PR / status |
 |--------|-----:|--------|-------------|
-| `upstream-uorb-format-extension` | 1 | `system/uorb`: select the printf extension the formats need | [apps#3792](https://github.com/apache/nuttx-apps/pull/3792), in review |
-| `upstream-sensortest-electrical-rows` | 2 | `system/sensortest`: rows for the voltage, current and power topics, and a blank line after the declarations in the ten print helpers | [apps#3793](https://github.com/apache/nuttx-apps/pull/3793), in review |
 | `feat-uorb-listener-usage` | 1 | `system/uorb`: correct the listener help's argument order | not opened; cherry-picks onto master cleanly |
 | `upstream-cec-app` | 1 | `system/cec`: a CEC library and `cec-ctl` | not opened; pairs with 42, 43 |
 | `upstream-lvgldemo-keypad` | 1 | `examples/lvgldemo`: offer a keyboard to the demos | not opened |
 
-The two opened on 2026-09-20 were rebuilt as single-commit branches off apps
-master, rather than stacked on each other as reviewers objected to before.
-
-`feat-uorb-power-types` is retired. Apps master added the voltage, current
-and power topics itself in `b93c94760`, leaving only its sensortest rows
-still wanted, which is what `upstream-sensortest-electrical-rows` carries.
-
-Without apps#3792 the electrical topics cannot be read: `UORB_FORMAT`
-compiles in format strings that use `%pB` without selecting the extension
-that implements it, so `uorb_listener` prints a pointer. Without apps#3793
-`sensortest` rejects the node names outright.
+`feat-uorb-power-types` is retired: apps master added the voltage, current
+and power topics itself in `b93c94760`, and its sensortest rows went up as
+apps#3793.
 
 ## EIC7700X port
 
 | # | Branch | Cmts | PR | Status | Depends on |
 |---|--------|-----:|----|--------|------------|
-| 5 | `eic7700x-feature-reset-pr` | 4 | [#20062](https://github.com/apache/nuttx/pull/20062) | in review — the reset provider plus `/proc/reset`, the procfs branch folded in so it ships with the driver that provides it. Startup output is a one-line banner beside the clock tree's, `reset: 324 lines, 117 held` | ~~3~~, ~~4~~ |
 | 6 | `eic7700x-feature-pinctrl-pr` | 4 | [#20063](https://github.com/apache/nuttx/pull/20063) | in review; row 8 folded in, so the procfs work ships with the driver that provides it. Opening it unblocks 13 | ~~3~~, ~~4~~ |
 | 13 | `eic7700x-feature-gpio` | 2 | — | blocked | 6, ~~3~~, ~~11~~ |
-| 15 | `eic7700x-feature-mshc-pr` | 2 | — | blocked on 5, 6 and 13.  Reset goes through the provider rather than the control register and the core clock rates come from the clock tree; the L3 cache driver it needs split out as 14b and merged | ~~3~~, ~~4~~, ~~14b~~, ~~14~~, 5, 6, 13 |
-| 16 | `eic7700x-feature-ethernet` | 2 | — | blocked | ~~3~~, ~~4~~, ~~14b~~, 5, 13, 15 |
+| 15 | `eic7700x-feature-mshc-pr` | 2 | — | blocked on 6 and 13.  Reset goes through the provider rather than the control register and the core clock rates come from the clock tree; the L3 cache driver it needs split out as 14b and merged | ~~3~~, ~~4~~, ~~14b~~, ~~14~~, ~~5~~, 6, 13 |
+| 16 | `eic7700x-feature-ethernet` | 2 | — | blocked | ~~3~~, ~~4~~, ~~14b~~, ~~5~~, 13, 15 |
 | 17 | `eic7700x-feature-leds` | 1 | — | blocked | ~~3~~, 6, 13, 15 |
-| 18 | `eic7700x-feature-i2c` | 2 | — | blocked | 5, 6, 13, 15, 17 |
+| 18 | `eic7700x-feature-i2c` | 2 | — | blocked | ~~5~~, 6, 13, 15, 17 |
 | 25 | `eic7700x-feature-i2c-devices` | 1 | — | blocked | ~~19~~, ~~23~~, 6, 18, 21, 24 |
-| 26 | `eic7700x-feature-spi-devices` | 2 | — | blocked | ~~3~~, ~~4~~, 5, 6, 13 |
-| 27 | `eic7700x-feature-pvt` | 1 | — | blocked | ~~3~~, ~~4~~, 5 |
-| 28 | `eic7700x-feature-pwm` | 1 | — | blocked | ~~3~~, ~~4~~, 5, 6, 13 |
-| 29 | `eic7700x-feature-fan` | 1 | — | blocked | 5, 6, 27, 28 |
+| 26 | `eic7700x-feature-spi-devices` | 2 | — | blocked | ~~3~~, ~~4~~, ~~5~~, 6, 13 |
+| 27 | `eic7700x-feature-pvt` | 1 | — | **ready to open** | ~~3~~, ~~4~~, ~~5~~ |
+| 28 | `eic7700x-feature-pwm` | 1 | — | blocked | ~~3~~, ~~4~~, ~~5~~, 6, 13 |
+| 29 | `eic7700x-feature-fan` | 1 | — | blocked | ~~5~~, 6, 27, 28 |
 | 31 | `eic7700x-feature-watchdog` | 1 | — | **ready to open** | ~~3~~, ~~4~~ |
 | 32 | `eic7700x-feature-rtc` | 1 | — | blocked | ~~3~~, ~~4~~, 13 |
-| 33 | `eic7700x-feature-timer` | 1 | — | blocked | ~~3~~, ~~4~~, 5, 13 |
-| 34 | `eic7700x-feature-hdmi` | 2 | — | **WIP** — EDID is unreadable on this board | ~~3~~, ~~4~~, 5 |
-| 39 | `eic7700x-feature-usb` | 2 | — | blocked | ~~3~~, ~~4~~, ~~35~~, ~~36~~, 5, 6, 15, 16, 37, 38 |
+| 33 | `eic7700x-feature-timer` | 1 | — | blocked | ~~3~~, ~~4~~, ~~5~~, 13 |
+| 34 | `eic7700x-feature-hdmi` | 2 | — | **WIP** — EDID is unreadable on this board | ~~3~~, ~~4~~, ~~5~~ |
+| 39 | `eic7700x-feature-usb` | 2 | — | blocked | ~~3~~, ~~4~~, ~~35~~, ~~36~~, ~~5~~, 6, 15, 16, ~~37~~, 38 |
 | 41 | `eic7700x-feature-devfreq` | 1 | — | blocked; calls `eic7700x_cpuclk_setrate()`, so 30 was missing from the list below | ~~3~~, ~~30~~, ~~40~~, 27, 29 |
 | 44 | `eic7700x-feature-hpd` | 3 | — | blocked | 34 |
 | 45 | `eic7700x-feature-cec` | 2 | — | blocked | ~~3~~, ~~4~~, 6, 34, 42, 43, 44 |
@@ -119,6 +106,9 @@ that implements it, so `uorb_listener` prints a pointer. Without apps#3793
 
 | Merged | PR | Branch | Change |
 |--------|----|--------|--------|
+| 2026-09-21 | [#20062](https://github.com/apache/nuttx/pull/20062) | `eic7700x-feature-reset` | the CRG reset provider and `/proc/reset`, with the procfs branch folded in |
+| 2026-09-20 | [#20203](https://github.com/apache/nuttx/pull/20203) | `upstream-uorb-electrical-b16` | declare the five electrical uORB quantities as `sensor_data_t` rather than `float` |
+| 2026-09-20 | [#19861](https://github.com/apache/nuttx/pull/19861) | `upstream-xhci-datapath` | make xHCI transfers work with real devices; twenty-one fixes across the data path |
 | 2026-09-07 | [#20065](https://github.com/apache/nuttx/pull/20065) | `eic7700x-feature-cpuclk` | measure the cores against the crystal and set them to the vendor's operating points; corrects the core selector's parent in the clock tree |
 | 2026-09-07 | [#20064](https://github.com/apache/nuttx/pull/20064) | `eic7700x-feature-cache` | maintain the data cache through the L3 controller, the SoC not being cache coherent |
 | 2026-09-04 | [#19865](https://github.com/apache/nuttx/pull/19865) | `eic7700x-feature-clk` | describe the EIC7700X clock tree; 264 clocks, the startup clock report, and the starpro64 UART clock corrected to 200000000 |
@@ -151,6 +141,8 @@ that implements it, so `uorb_listener` prints a pointer. Without apps#3793
 
 | Merged | PR | Branch | Change |
 |--------|----|--------|--------|
+| 2026-09-20 | [apps#3793](https://github.com/apache/nuttx-apps/pull/3793) | `upstream-sensortest-electrical-rows` | sensortest rows for the voltage, current and power topics |
+| 2026-09-20 | [apps#3792](https://github.com/apache/nuttx-apps/pull/3792) | `upstream-uorb-format-extension` | `UORB_FORMAT` selects the printf extension its format strings need |
 | 2026-08-08 | [apps#3709](https://github.com/apache/nuttx-apps/pull/3709) | `upstream-lvglterm-shell` | lvglterm shell fixes |
 | 2026-08-08 | [apps#3708](https://github.com/apache/nuttx-apps/pull/3708) | `upstream-fbcon-builtin` | fbcon as a builtin |
 | 2026-08-08 | [apps#3707](https://github.com/apache/nuttx-apps/pull/3707) | `upstream-import-libnx` | import libnx |
